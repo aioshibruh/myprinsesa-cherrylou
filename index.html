@@ -4,9 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>A Little Surprise For You 💗</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <main class="container">
@@ -15,6 +18,7 @@
         <section id="introPage" class="page active">
 
             <div class="intro-scene">
+
                 <img
                     src="HAPPY RUN.gif"
                     id="introSticker"
@@ -27,12 +31,17 @@
                     class="girl-picture"
                     alt="Her picture"
                 >
+
             </div>
 
             <h1>Wait... who's that? 💗</h1>
+
             <p>Someone caught my attention.</p>
 
-            <button class="image-button" onclick="showPage('passwordPage')">
+            <button
+                class="image-button"
+                onclick="showPage('passwordPage')"
+            >
                 <img src="OKAY BUTTON.png" alt="Continue">
             </button>
 
@@ -42,20 +51,33 @@
         <!-- PASSWORD PAGE -->
         <section id="passwordPage" class="page">
 
-            <img src="WATCHING TIME.gif" class="sticker" alt="Sticker">
+            <img
+                src="WATCHING TIME.gif"
+                class="sticker"
+                alt="Watching time sticker"
+            >
 
             <h1>A Little Secret 🔐</h1>
+
             <p>Enter the secret password to continue.</p>
 
             <input
                 type="password"
                 id="passwordInput"
                 placeholder="Enter password..."
+                autocomplete="off"
             >
 
-            <p id="passwordMessage" class="message"></p>
+            <p
+                id="passwordMessage"
+                class="message"
+                aria-live="polite"
+            ></p>
 
-            <button class="pink-button" onclick="checkPassword()">
+            <button
+                class="pink-button"
+                onclick="checkPassword()"
+            >
                 Unlock 💗
             </button>
 
@@ -65,176 +87,190 @@
         <!-- WELCOME PAGE -->
         <section id="welcomePage" class="page">
 
-            <img src="HELLO.gif" class="sticker" alt="Hello sticker">
+            <img
+                src="HELLO.gif"
+                class="sticker"
+                alt="Hello sticker"
+            >
 
             <h1>Hiii, Cherrylou! 💕</h1>
+
             <p>I made this little website just for you.</p>
+
             <p>I hope it makes you smile.</p>
 
-            <button class="image-button" onclick="showPage('questionPage')">
+            <button
+                class="image-button"
+                onclick="showPage('questionPage')"
+            >
                 <img src="OKAY BUTTON.png" alt="Continue">
             </button>
 
         </section>
 
 
-<!-- QUESTION PAGE -->
-<section id="questionPage" class="page">
+        <!-- QUESTION PAGE -->
+        <section id="questionPage" class="page">
 
-    <img
-        src="HAPPY FACE STICKER.gif"
-        class="sticker"
-        id="questionSticker"
-        alt="Happy sticker"
-    >
+            <img
+                src="HAPPY FACE STICKER.gif"
+                class="sticker"
+                id="questionSticker"
+                alt="Happy sticker"
+            >
 
-    <h1>Can I Get to Know You More? 💗</h1>
+            <h1>Can I Get to Know You More? 💗</h1>
 
-    <p>
-        Honestly, I've become genuinely interested in you.
-        I'd love to know more about you, your little
-        interests, your stories, and all the things
-        that make you who you are.
-    </p>
+            <p>
+                Honestly, I've become genuinely interested in you.
+                I'd love to know more about you, your little
+                interests, your stories, and all the things
+                that make you who you are.
+            </p>
 
-    <p>
-        I don't want to rush anything. I just want
-        the chance to get to know you better and
-        see where things naturally go. ♡
-    </p>
+            <p>
+                I don't want to rush anything. I just want
+                the chance to get to know you better and
+                see where things naturally go. ♡
+            </p>
 
-    <p class="small-text">
-        So... would you give me that chance? 🥺
-    </p>
+            <p class="small-text">
+                So... would you give me that chance? 🥺
+            </p>
 
-    <p class="small-text">
-        P.S. Try clicking NO... hehe 🤭
-    </p>
+            <p class="try-no">
+                P.S. Try clicking NO... hehe 🤭
+            </p>
 
-    <div class="answer-buttons">
+            <div class="answer-buttons">
 
-        <button
-            class="image-button yes-button"
-            id="yesButton"
-            onclick="sayYes()"
-        >
-            <img src="YES BUTTON.png" alt="Yes">
-        </button>
+                <button
+                    class="image-button yes-button"
+                    id="yesButton"
+                    onclick="sayYes()"
+                >
+                    <img src="YES BUTTON.png" alt="Yes">
+                </button>
 
-        <button
-            class="image-button no-button"
-            id="noButton"
-            onclick="sayNo()"
-        >
-            <img src="NO BUTTON.png" alt="No">
-        </button>
+                <button
+                    class="image-button no-button"
+                    id="noButton"
+                    onclick="sayNo()"
+                >
+                    <img src="NO BUTTON.png" alt="No">
+                </button>
 
-    </div>
+            </div>
 
-    <p id="noMessage" class="message"></p>
+            <p
+                id="noMessage"
+                class="message"
+                aria-live="polite"
+            ></p>
 
-</section>
-
-        
-<!-- YES PAGE -->
-<section id="yesPage" class="page">
-
-    <img
-        src="CELEBRATION YA.gif"
-        class="sticker celebration"
-        alt="Celebration"
-    >
-
-    <h1>YAYYYY! 💗</h1>
-
-    <p class="thank-you">
-        You have no idea how happy this makes me, Cherrylou.
-        I'm genuinely excited to get to know you more,
-        hear your stories, discover your interests,
-        and learn even the little things about you.
-    </p>
-
-    <p class="thank-you">
-        I may not know everything about you yet,
-        but I'd really love to take the time to
-        discover more about the person you are.
-    </p>
-
-    <p class="final-message">
-        No pressure, no rush. Let's just enjoy
-        each other's company, be ourselves,
-        and see where this takes us. ♡
-    </p>
-
-    <img
-        src="HAPPY DANCE (2).gif"
-        class="sticker dance"
-        alt="Happy dance"
-    >
-
-<button class="pink-button" onclick="goToFinalPage()">
-    Continue 💗
-</button>
-
-</section>
-
-</section>  <!-- END OF YES PAGE -->
+        </section>
 
 
-<!-- FINAL PAGE -->
-<section id="finalPage" class="page">
+        <!-- YES PAGE -->
+        <section id="yesPage" class="page">
 
-    <img
-        src="HELLO.gif"
-        class="sticker"
-        alt="Hello sticker"
-    >
+            <img
+                src="CELEBRATION YA.gif"
+                class="sticker celebration"
+                alt="Celebration"
+            >
 
-    <h1>One Last Thing... 💌</h1>
+            <h1>YAYYYY! 💗</h1>
 
-    <p class="thank-you">
-        Cherrylou, I just want you to know that
-        I didn't make all of this just for fun.
-        I made it because I genuinely wanted
-        to express how interested I am in you.
-    </p>
+            <p class="thank-you">
+                You have no idea how happy this makes me, Cherrylou.
+                I'm genuinely excited to get to know you more,
+                hear your stories, discover your interests,
+                and learn even the little things about you.
+            </p>
 
-    <p class="thank-you">
-        I know getting to know someone takes time,
-        and I'm willing to take that time.
-        I want us to be comfortable with each other,
-        share random stories, laugh at silly things,
-        and create memories along the way.
-    </p>
+            <p class="thank-you">
+                I may not know everything about you yet,
+                but I'd really love to take the time to
+                discover more about the person you are.
+            </p>
 
-    <p class="thank-you">
-        I can't promise that I'll be perfect,
-        but I can assure you that my intentions
-        are genuine. I don't want to play games
-        or make you feel like you're just an option.
-    </p>
+            <p class="final-message">
+                No pressure, no rush. Let's just enjoy
+                each other's company, be ourselves,
+                and see where this takes us. ♡
+            </p>
 
-    <p class="final-message">
-        So here's to a new beginning.
-        Let's take things naturally, one step at a time.
-        I'm really looking forward to knowing you more. ♡
-    </p>
+            <img
+                src="HAPPY DANCE (2).gif"
+                class="sticker dance"
+                alt="Happy dance"
+            >
 
-    <h2 style="color: #d63384; margin-top: 25px;">
-        Thank you, Cherrylou! 💗
-    </h2>
+            <button
+                class="pink-button continue-button"
+                onclick="goToFinalPage()"
+            >
+                Continue 💗
+            </button>
 
-    <img
-        src="HAPPY DANCE (2).gif"
-        class="sticker dance"
-        alt="Happy dance"
-    >
-
-</section>
+        </section>
 
 
-</main>
+        <!-- FINAL PAGE -->
+        <section id="finalPage" class="page">
+
+            <img
+                src="HELLO.gif"
+                class="sticker"
+                alt="Hello sticker"
+            >
+
+            <h1>One Last Thing... 💌</h1>
+
+            <p class="thank-you">
+                Cherrylou, I just want you to know that
+                I didn't make all of this just for fun.
+                I made it because I genuinely wanted
+                to express how interested I am in you.
+            </p>
+
+            <p class="thank-you">
+                I know getting to know someone takes time,
+                and I'm willing to take that time.
+                I want us to be comfortable with each other,
+                share random stories, laugh at silly things,
+                and create memories along the way.
+            </p>
+
+            <p class="thank-you">
+                I can't promise that I'll be perfect,
+                but I can assure you that my intentions
+                are genuine. I don't want to play games
+                or make you feel like you're just an option.
+            </p>
+
+            <p class="final-message">
+                So here's to a new beginning.
+                Let's take things naturally, one step at a time.
+                I'm really looking forward to knowing you more. ♡
+            </p>
+
+            <h2 class="closing-title">
+                Thank you, Cherrylou! 💗
+            </h2>
+
+            <img
+                src="HAPPY DANCE (2).gif"
+                class="sticker dance"
+                alt="Happy dance"
+            >
+
+        </section>
+
+    </main>
 
     <script src="script.js"></script>
+
 </body>
 </html>
