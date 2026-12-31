@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Surprise For You 💗</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <!-- INTRO PAGE -->
+        <section id="introPage" class="page active">
+
+            <div class="intro-scene">
+                <img
+                    src="HAPPY RUN.gif"
+                    id="introSticker"
+                    class="intro-sticker"
+                    alt="Running character"
+                >
+
+                <img
+                    src="THEGIRL.png"
+                    class="girl-picture"
+                    alt="Her picture"
+                >
+            </div>
+
+            <h1>Wait... who's that? 💗</h1>
+            <p>Someone caught my attention.</p>
+
+            <button class="image-button" onclick="showPage('passwordPage')">
+                <img src="OKAY BUTTON.png" alt="Continue">
+            </button>
+
+        </section>
+
+
+        <!-- PASSWORD PAGE -->
+        <section id="passwordPage" class="page">
+
+            <img src="WATCHING TIME.gif" class="sticker" alt="Sticker">
+
+            <h1>A Little Secret 🔐</h1>
+            <p>Enter the secret password to continue.</p>
+
+            <input
+                type="password"
+                id="passwordInput"
+                placeholder="Enter password..."
+            >
+
+            <p id="passwordMessage" class="message"></p>
+
+            <button class="pink-button" onclick="checkPassword()">
+                Unlock 💗
+            </button>
+
+        </section>
+
+
+        <!-- WELCOME PAGE -->
+        <section id="welcomePage" class="page">
+
+            <img src="HELLO.gif" class="sticker" alt="Hello sticker">
+
+            <h1>Hiii, Cherrylou! 💕</h1>
+            <p>I made this little website just for you.</p>
+            <p>I hope it makes you smile.</p>
+
+            <button class="image-button" onclick="showPage('questionPage')">
+                <img src="OKAY BUTTON.png" alt="Continue">
+            </button>
+
+        </section>
+
+
+        <!-- QUESTION PAGE -->
+        <section id="questionPage" class="page">
+
+            <img
+                src="HAPPY FACE STICKER.gif"
+                class="sticker"
+                id="questionSticker"
+                alt="Happy sticker"
+            >
+
+            <h1>Can I Get to Know You? 💗</h1>
+
+            <p>
+                I'd love to know more about you and
+                spend time with you.
+            </p>
+
+            <p class="small-text">
+                So... what do you say?
+            </p>
+
+            <div class="answer-buttons">
+
+                <button
+                    class="image-button yes-button"
+                    id="yesButton"
+                    onclick="sayYes()"
+                >
+                    <img src="YES BUTTON.png" alt="Yes">
+                </button>
+
+                <button
+                    class="image-button no-button"
+                    id="noButton"
+                    onclick="sayNo()"
+                >
+                    <img src="NO BUTTON.png" alt="No">
+                </button>
+
+            </div>
+
+            <p id="noMessage" class="message"></p>
+
+        </section>
+
+
+        <!-- YES PAGE -->
+        <section id="yesPage" class="page">
+
+            <img
+                src="CELEBRATION YA.gif"
+                class="sticker celebration"
+                alt="Celebration"
+            >
+
+            <h1>YAYYYY! 💗</h1>
+
+            <p class="thank-you">
+                Thank you for giving me a chance, Cherrylou.
+                I genuinely want to get to know you better,
+                learn about the little things that make you happy,
+                and create beautiful memories with you.
+            </p>
+
+            <p class="final-message">
+                No pressure. Let's take our time and enjoy
+                getting to know each other. ♡
+            </p>
+
+            <img
+                src="HAPPY DANCE (2).gif"
+                class="sticker dance"
+                alt="Happy dance"
+            >
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
