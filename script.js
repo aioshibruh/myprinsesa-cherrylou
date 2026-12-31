@@ -1,12 +1,19 @@
 
+// =====================================
+// SETTINGS
+// =====================================
+
 const PASSWORD = "cherryloulovesmocha";
 
 let noClicks = 0;
 
 
+// =====================================
 // PAGE NAVIGATION
+// =====================================
 
 function showPage(pageId) {
+
     document.querySelectorAll(".page").forEach(page => {
         page.classList.remove("active");
     });
@@ -14,62 +21,95 @@ function showPage(pageId) {
     const selectedPage = document.getElementById(pageId);
 
     if (selectedPage) {
+
         selectedPage.classList.add("active");
 
-        // Start the new page from the top
         window.scrollTo({
             top: 0,
             behavior: "smooth"
         });
+
     }
+
 }
 
 
+// =====================================
 // PASSWORD CHECK
+// =====================================
 
 function checkPassword() {
+
     const input = document.getElementById("passwordInput");
+
     const message = document.getElementById("passwordMessage");
 
     if (input.value.trim().toLowerCase() === PASSWORD.toLowerCase()) {
+
         message.textContent = "";
+
         input.value = "";
 
         showPage("welcomePage");
+
     } else {
+
         message.textContent =
             "Oops! That's not the password. Try again 💗";
 
         input.value = "";
+
+        input.focus();
+
     }
+
 }
 
 
-// ALLOW ENTER KEY FOR PASSWORD
+// =====================================
+// ENTER KEY PASSWORD SUPPORT
+// =====================================
 
 document.addEventListener("DOMContentLoaded", function () {
+
     const passwordInput = document.getElementById("passwordInput");
 
     if (passwordInput) {
+
         passwordInput.addEventListener("keydown", function (event) {
+
             if (event.key === "Enter") {
+
                 checkPassword();
+
             }
+
         });
+
     }
+
 });
 
 
-// NO BUTTON
+// =====================================
+// NO BUTTON INTERACTION
+// =====================================
 
 function sayNo() {
+
     noClicks++;
 
     const noMessage = document.getElementById("noMessage");
-    const questionSticker = document.getElementById("questionSticker");
+
+    const questionSticker =
+        document.getElementById("questionSticker");
 
     const yesButton = document.getElementById("yesButton");
+
     const noButton = document.getElementById("noButton");
+
+
+    // SAD STICKERS
 
     const sadStickers = [
         "SAD BEER STICKER.gif",
@@ -77,73 +117,108 @@ function sayNo() {
         "SAD REGRET.gif"
     ];
 
+
+    // MESSAGES
+
     const messages = [
         "Are you sure? 🥺",
         "Please think about it again... 💗",
         "One more chance? Pretty please? 🥹"
     ];
 
-    // Change the sticker
+
+    // CHANGE STICKER
+
     if (noClicks <= sadStickers.length) {
+
         questionSticker.src = sadStickers[noClicks - 1];
+
     }
 
-    // Change the message
+
+    // CHANGE MESSAGE
+
     if (noClicks < 3) {
+
         noMessage.textContent = messages[noClicks - 1];
+
     }
 
-    // Make YES button bigger
+
+    // ENLARGE YES BUTTON
+
     const yesScale = 1 + (noClicks * 0.25);
 
     yesButton.style.transform = `scale(${yesScale})`;
 
-    // Hide NO button after three clicks
+
+    // HIDE NO BUTTON AFTER THREE CLICKS
+
     if (noClicks >= 3) {
+
         noButton.style.display = "none";
 
         noMessage.textContent =
             "Hehe, looks like YES is the only button left! 💗";
+
     }
+
 }
 
 
+// =====================================
 // YES BUTTON
+// =====================================
 
 function sayYes() {
+
     showPage("yesPage");
+
 }
 
 
-// FINAL CONTINUE BUTTON
+// =====================================
+// CONTINUE TO FINAL PAGE
+// =====================================
 
 function goToFinalPage() {
+
     showPage("finalPage");
+
 }
 
 
+// =====================================
 // INTRO ANIMATION
+// =====================================
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const introSticker = document.getElementById("introSticker");
+    const introSticker =
+        document.getElementById("introSticker");
 
     if (!introSticker) return;
 
-    // Wait until the running animation finishes
+
+    // WAIT FOR RUNNING ANIMATION TO FINISH
+
     introSticker.addEventListener("animationend", function () {
 
-        // Change to admiring animation
+        // CHANGE TO ADMIRING ANIMATION
+
         introSticker.src = "ADMIRING.gif";
 
         introSticker.classList.add("admiring");
 
-        // After admiring, change to in-love animation
+
+        // CHANGE TO IN-LOVE ANIMATION
+
         setTimeout(function () {
 
             introSticker.src = "HAPPY IN LOVE (2).gif";
 
             introSticker.classList.remove("admiring");
+
             introSticker.classList.add("in-love");
 
         }, 2500);
